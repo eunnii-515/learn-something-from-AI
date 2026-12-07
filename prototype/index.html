@@ -17,6 +17,7 @@
   button { min-height: 44px; margin-top: 1rem; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #31543e; color: white; font: inherit; cursor: pointer; }
   :focus-visible { outline: 3px solid #89591b; outline-offset: 3px; }
   #feedback:not(:empty) { padding: .75rem; background: #e8eee3; border-radius: .5rem; }
+  #progress { margin: 1rem 0; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -25,6 +26,7 @@
   <section class="card" aria-labelledby="practice-title">
     <h2 id="practice-title">調味練習</h2>
     <p>配一份白飯，練習替蔥花煎蛋、青江菜和豆腐選調味。每題選完，試著把預期的味道和口感說出來。</p>
+    <p id="progress" role="status">本輪已完成 0／3 題，答對 0 題</p>
     <form id="practice">
       <fieldset>
         <legend id="question"></legend>
@@ -63,7 +65,13 @@
   const choices = document.querySelector('#choices');
   const feedback = document.querySelector('#feedback');
   const next = document.querySelector('#next');
+  const progress = document.querySelector('#progress');
   let questionIndex = 0;
+  let correctCount = 0;
+
+  function showProgress(answeredCount) {
+    progress.textContent = `本輪已完成 ${answeredCount}／${questions.length} 題，答對 ${correctCount} 題`;
+  }
 
   function showQuestion() {
     const current = questions[questionIndex];
@@ -89,7 +97,10 @@
     if (form.querySelector('button').disabled) return;
     const selected = Number(new FormData(form).get('answer'));
     const current = questions[questionIndex];
-    const result = selected === current.answer ? '答對了！' : '這題可以選「' + current.choices[current.answer] + '」。';
+    const isCorrect = selected === current.answer;
+    if (isCorrect) correctCount += 1;
+    showProgress(questionIndex + 1);
+    const result = isCorrect ? '答對了！' : '這題可以選「' + current.choices[current.answer] + '」。';
     feedback.textContent = result + ' ' + current.explanation;
     form.querySelectorAll('input, button').forEach((control) => { control.disabled = true; });
     next.textContent = questionIndex < questions.length - 1 ? '下一題' : '看練習結果';
@@ -99,6 +110,8 @@
   next.addEventListener('click', () => {
     if (questionIndex === questions.length) {
       questionIndex = 0;
+      correctCount = 0;
+      showProgress(0);
     } else {
       questionIndex += 1;
     }
