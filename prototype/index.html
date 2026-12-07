@@ -10,6 +10,13 @@
   main { width: min(100% - 2rem, 38rem); margin: 3rem auto; }
   h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; margin: 0 0 1rem; }
   .card { margin-top: 1.5rem; padding: clamp(1rem, 5vw, 2rem); border: 1px solid #d1d9cc; border-radius: 1rem; background: #fffdf7; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { font-weight: 700; padding: 0; }
+  label { display: flex; gap: .65rem; padding: .65rem; margin-top: .5rem; border: 1px solid #aab8aa; border-radius: .5rem; cursor: pointer; }
+  input { accent-color: #31543e; }
+  button { min-height: 44px; margin-top: 1rem; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #31543e; color: white; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #89591b; outline-offset: 3px; }
+  #feedback:not(:empty) { padding: .75rem; background: #e8eee3; border-radius: .5rem; }
 </style>
 </head>
 <body>
@@ -17,7 +24,95 @@
   <h1>一人份便當</h1>
   <section class="card" aria-labelledby="practice-title">
     <h2 id="practice-title">調味練習</h2>
+    <p>配一份白飯，練習替蔥花煎蛋、青江菜和豆腐選調味。每題選完，試著把預期的味道和口感說出來。</p>
+    <form id="practice">
+      <fieldset>
+        <legend id="question"></legend>
+        <div id="choices"></div>
+      </fieldset>
+      <button type="submit">確認答案</button>
+    </form>
+    <p id="feedback" role="status"></p>
+    <button id="next" type="button" hidden>下一題</button>
   </section>
 </main>
+<script>
+  const questions = [
+    {
+      prompt: '你想讓蔥花煎蛋有淡淡鹹味，保留蛋香。下鍋前要怎麼調味？',
+      choices: ['在蛋液裡拌一小撮鹽', '在蛋液裡加一匙白醋', '在蛋液裡加一匙糖'],
+      answer: 0,
+      explanation: '一小撮鹽能提起蛋香，也不會蓋過蔥味。煎蛋的邊緣可以略脆，裡面仍然柔嫩。'
+    },
+    {
+      prompt: '青江菜已經汆燙好，你想保留菜梗的脆感，再添一點芝麻香。怎麼做？',
+      choices: ['加更多水，繼續煮到菜梗變軟', '瀝乾後拌幾滴香油和一小撮鹽', '加一匙糖拌勻'],
+      answer: 1,
+      explanation: '瀝乾後再拌，調味比較不會被水沖淡。香油帶來芝麻香，拌好就能吃，菜梗也能保留脆感。'
+    },
+    {
+      prompt: '板豆腐已經煎到兩面金黃。你想加一點鹹香，又想保留煎過的表面。怎麼做？',
+      choices: ['倒一碗水，把豆腐燉軟', '用手把豆腐捏碎，再拌鹽', '起鍋後在豆腐表面點幾滴醬油'],
+      answer: 2,
+      explanation: '少量醬油能帶來鹹香，又不會把豆腐泡軟。你可以想像表面略有咬感、裡面仍然柔軟。'
+    }
+  ];
+
+  const form = document.querySelector('#practice');
+  const question = document.querySelector('#question');
+  const choices = document.querySelector('#choices');
+  const feedback = document.querySelector('#feedback');
+  const next = document.querySelector('#next');
+  let questionIndex = 0;
+
+  function showQuestion() {
+    const current = questions[questionIndex];
+    form.hidden = false;
+    form.querySelector('button').disabled = false;
+    next.hidden = true;
+    feedback.textContent = '';
+    question.textContent = current.prompt;
+    choices.replaceChildren(...current.choices.map((choice, index) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'answer';
+      input.value = index;
+      input.required = true;
+      label.append(input, choice);
+      return label;
+    }));
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (form.querySelector('button').disabled) return;
+    const selected = Number(new FormData(form).get('answer'));
+    const current = questions[questionIndex];
+    const result = selected === current.answer ? '答對了！' : '這題可以選「' + current.choices[current.answer] + '」。';
+    feedback.textContent = result + ' ' + current.explanation;
+    form.querySelectorAll('input, button').forEach((control) => { control.disabled = true; });
+    next.textContent = questionIndex < questions.length - 1 ? '下一題' : '看練習結果';
+    next.hidden = false;
+  });
+
+  next.addEventListener('click', () => {
+    if (questionIndex === questions.length) {
+      questionIndex = 0;
+    } else {
+      questionIndex += 1;
+    }
+    if (questionIndex < questions.length) {
+      showQuestion();
+      choices.querySelector('input').focus();
+      return;
+    }
+    form.hidden = true;
+    feedback.textContent = '這輪完成了！試著說出三道菜各用了什麼調味料。';
+    next.textContent = '再練一輪';
+  });
+
+  showQuestion();
+</script>
 </body>
 </html>
