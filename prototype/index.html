@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人份便當｜調味練習</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f1e6; color: #26382e; font: 1.1rem/1.65 system-ui, sans-serif; }
+  main { width: min(100% - 2rem, 38rem); margin: 3rem auto; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; margin: 0 0 1rem; }
+  .card { margin-top: 1.5rem; padding: clamp(1rem, 5vw, 2rem); border: 1px solid #d1d9cc; border-radius: 1rem; background: #fffdf7; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { font-weight: 700; padding: 0; }
+  label { display: flex; gap: .65rem; padding: .65rem; margin-top: .5rem; border: 1px solid #aab8aa; border-radius: .5rem; cursor: pointer; }
+  input { accent-color: #31543e; }
+  button { min-height: 44px; margin-top: 1rem; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #31543e; color: white; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid #89591b; outline-offset: 3px; }
+  #feedback:not(:empty) { padding: .75rem; background: #e8eee3; border-radius: .5rem; }
+  #progress { margin: 1rem 0; font-weight: 700; }
+  #lunchbox-guide { margin-top: 1rem; padding: 1rem; border: 1px solid #d1d9cc; border-radius: .5rem; }
+  #lunchbox-guide h3 { margin-top: 0; }
+  details { padding: .8rem 0; border-bottom: 1px solid #d1d9cc; }
+  summary { cursor: pointer; font-weight: 700; min-height: 44px; }
+  summary::after { content: '點開介紹與搭配'; display: block; color: #496549; font-size: .9rem; font-weight: 400; }
+  details[open] summary::after { content: '已展開 · 點一下收合'; }
+  #feedback.incorrect { background: #fff0ee; color: #922b24; border: 2px solid #b83a30; }
+  #feedback.correct { background: #e8eee3; color: #254c30; border: 2px solid #507b53; }
+  .shake { animation: shake .35s ease-in-out; }
+  @keyframes shake { 25%, 75% { transform: translateX(-5px); } 50% { transform: translateX(5px); } }
+  @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+  h2 { font-size: 1.65rem; line-height: 1.3; margin: 0 0 1rem; }
+  h3 { font-size: 1.25rem; }
+  main > nav { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.5rem 0; }
+  nav a { padding: .65rem 1rem; border: 1px solid #31543e; border-radius: .6rem; color: #31543e; font-weight: 700; text-decoration: none; }
+  nav a:last-child { background: #31543e; color: white; }
+  section { scroll-margin-top: 1rem; }
+  details { padding: 1rem; margin: .7rem 0; border: 1px solid #d1d9cc; border-radius: .65rem; background: #f6f7f0; }
+  details[open] { background: white; border-color: #7a947b; }
+  summary::after { margin-top: .3rem; }
+  #practice { margin-top: 1.5rem; padding: 1.2rem; background: #f2f5ed; border-radius: .8rem; }
+  legend { font-size: 1.35rem; line-height: 1.5; margin-bottom: 1rem; }
+  label { padding: 1rem; background: white; border: 2px solid #c4cec0; align-items: baseline; }
+  label:has(input:checked) { border-color: #31543e; background: #e0edda; box-shadow: inset 4px 0 #31543e; }
+  label:has(input:disabled) { cursor: default; }
+  input[type="radio"] { width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+  #practice button { width: 100%; font-weight: 700; }
+  #progress { font-size: .95rem; padding: .5rem .8rem; background: #e8eee3; border-radius: .5rem; }
+  #review { margin-top: 1.5rem; padding: 1rem; border: 2px solid #bd8e54; border-radius: .8rem; background: #fff8eb; }
+  #review article + article { border-top: 1px solid #d6c5aa; margin-top: 1rem; }
+  #review h4 { font-size: 1.1rem; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>一人份便當</h1>
+  <nav aria-label="頁面導覽">
+    <a href="#ingredients-title">認識食材與調味料</a>
+    <a href="#practice-title">開始調味練習 ↓</a>
+  </nav>
+  <section class="card" aria-labelledby="ingredients-title">
+    <h2 id="ingredients-title">認識調味料與食材</h2>
+    <p>先看食材的特性，再決定想要的味道。點開下方介紹，試著想出一道新的搭配。</p>
+    <details open>
+      <summary>鹽與醬油：建立鹹味</summary>
+      <p>鹽主要提供鹹味，適合想保留原本色澤的蛋和青菜。醬油同時帶來鹹味、鮮味與褐色，適合豆腐、菇類。兩者都有鹹度，先少量加入，嚐過再調整。</p>
+      <p>換一道試試：青江菜拌鹽，換成花椰菜也可以。煎豆腐點醬油，換成煎杏鮑菇也能練習。</p>
+    </details>
+    <details>
+      <summary>香油、蔥與蒜：增添香氣</summary>
+      <p>香油有芝麻香，少量就很明顯，可在起鍋後拌入。蔥有清新的辛香，能加入蛋液或起鍋前撒上。蒜加熱後香氣會改變，炒到焦黑會有苦味。</p>
+      <p>換一道試試：燙青菜拌香油，也可以改用蔥花搭配少量醬油。下次只換一種香氣來源，比較容易記住差異。</p>
+    </details>
+    <details>
+      <summary>醋與糖：調整酸甜</summary>
+      <p>醋提供酸味，能讓涼拌菜吃起來更清爽。糖增加甜味，也會改變整道菜的酸甜平衡。先用少量調成醬汁，再加到食材中。</p>
+      <p>搭配練習：小黃瓜搭配醋和少量糖，可以做酸甜涼拌。若再加醬油，記得重新確認鹹度。</p>
+    </details>
+    <details>
+      <summary>蛋、豆腐與菇類：口感怎麼選？</summary>
+      <p>蛋可以煎成有邊緣口感的蛋餅，也能蒸成柔嫩蒸蛋。板豆腐較結實，適合切片煎；嫩豆腐較容易碎，適合湯或蒸煮。菇類加熱會出水，煎的時候留些空間，表面比較容易上色。</p>
+      <p>搭配練習：想要柔嫩，可以選蒸蛋；想要表面金黃、裡面軟，可以選板豆腐。用同樣的醬油和蔥，口感仍然不同。</p>
+    </details>
+    <details>
+      <summary>葉菜與花椰菜：掌握加熱差異</summary>
+      <p>葉片通常比粗菜梗容易熟，青江菜可以先放菜梗、再放葉片。花椰菜切成大小接近的小朵，加熱程度比較一致。煮好瀝乾再調味，味道比較不容易被水稀釋。</p>
+      <p>搭配練習：先用鹽和香油做一份青江菜，下次換花椰菜，觀察相同調味搭配不同食材時的口感。</p>
+    </details>
+    <p><strong>今天的小挑戰</strong>：選一種食材、一種鹹味來源和一種香氣來源，說出你會用煎、燙或蒸的哪一種方式，以及預期的味道和口感。</p>
+  </section>
+  <section class="card" aria-labelledby="practice-title">
+    <h2 id="practice-title">調味練習</h2>
+    <p>配一份白飯，練習替蔥花煎蛋、青江菜和豆腐選調味。每題選完，試著把預期的味道和口感說出來。</p>
+    <p id="progress" role="status">本輪已完成 0／3 題，答對 0 題</p>
+    <form id="practice">
+      <fieldset>
+        <legend id="question"></legend>
+        <div id="choices"></div>
+      </fieldset>
+      <button type="submit">確認答案</button>
+    </form>
+    <p id="feedback" role="status"></p>
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h3 id="review-title">本輪錯題檢討</h3>
+      <div id="review-content"></div>
+    </section>
+    <section id="lunchbox-guide" aria-labelledby="lunchbox-guide-title" hidden>
+      <h3 id="lunchbox-guide-title" tabindex="-1">一人份便當備料小抄</h3>
+      <ol>
+        <li><strong>白飯</strong>：先量半杯生米（電鍋量米杯），洗好後依電鍋刻度加水煮飯。</li>
+        <li><strong>香油青江菜</strong>：洗一小把青江菜。先燙菜梗，再放葉子。燙好瀝乾，拌幾滴香油和一小撮鹽。</li>
+        <li><strong>醬油煎豆腐</strong>：取半盒板豆腐，切片後用廚房紙巾吸乾。用少許油煎到兩面金黃，起鍋後點幾滴醬油。</li>
+        <li><strong>蔥花煎蛋</strong>：打一顆蛋，拌入一根切好的蔥和一小撮鹽，煎到蛋液凝固。</li>
+      </ol>
+      <p>睡前複習時，試著說出哪一樣要先煮，以及三道菜各用哪一種調味料。</p>
+    </section>
+    <button id="next" type="button" hidden>下一題</button>
+  </section>
+</main>
+<script>
+  const questions = [
+    {
+      prompt: '你想讓蔥花煎蛋有淡淡鹹味，保留蛋香。下鍋前要怎麼調味？',
+      choices: ['在蛋液裡拌一小撮鹽', '在蛋液裡加一匙白醋', '在蛋液裡加一匙糖'],
+      answer: 0,
+      explanation: '一小撮鹽能提起蛋香，也不會蓋過蔥味。煎蛋的邊緣可以略脆，裡面仍然柔嫩。'
+    },
+    {
+      prompt: '青江菜已經汆燙好，你想保留菜梗的脆感，再添一點芝麻香。怎麼做？',
+      choices: ['加更多水，繼續煮到菜梗變軟', '瀝乾後拌幾滴香油和一小撮鹽', '加一匙糖拌勻'],
+      answer: 1,
+      explanation: '瀝乾後再拌，調味比較不會被水沖淡。香油帶來芝麻香，拌好就能吃，菜梗也能保留脆感。'
+    },
+    {
+      prompt: '板豆腐已經煎到兩面金黃。你想加一點鹹香，又想保留煎過的表面。怎麼做？',
+      choices: ['倒一碗水，把豆腐燉軟', '用手把豆腐捏碎，再拌鹽', '起鍋後在豆腐表面點幾滴醬油'],
+      answer: 2,
+      explanation: '少量醬油能帶來鹹香，又不會把豆腐泡軟。你可以想像表面略有咬感、裡面仍然柔軟。'
+    }
+  ];
+
+  const form = document.querySelector('#practice');
+  const question = document.querySelector('#question');
+  const choices = document.querySelector('#choices');
+  const feedback = document.querySelector('#feedback');
+  const next = document.querySelector('#next');
+  const progress = document.querySelector('#progress');
+  const lunchboxGuide = document.querySelector('#lunchbox-guide');
+  const lunchboxGuideTitle = document.querySelector('#lunchbox-guide-title');
+  const hints = [
+    '想一想三種調味料各帶來什麼味道，哪一種最接近題目要求的淡淡鹹味？',
+    '想一想哪種做法能增加香氣，同時減少繼續加熱對菜梗口感的影響？',
+    '比較三種做法，哪一種對已煎好的表面影響最小，又能增加鹹香？'
+  ];
+  let questionIndex = 0;
+  let correctCount = 0;
+  const mistakes = new Map();
+  const review = document.querySelector('#review');
+  const reviewContent = document.querySelector('#review-content');
+
+  function showReview() {
+    reviewContent.replaceChildren();
+    if (mistakes.size === 0) {
+      reviewContent.textContent = '這輪每題都一次答對！可以試著用自己的話說出調味的原因。';
+    }
+    for (const [index, selections] of mistakes) {
+      const current = questions[index];
+      const item = document.createElement('article');
+      const title = document.createElement('h4');
+      title.textContent = current.prompt;
+      const selected = document.createElement('p');
+      selected.textContent = '你曾選擇：' + [...selections].map((choice) => current.choices[choice]).join('、');
+      const explanation = document.createElement('p');
+      explanation.textContent = '正確做法：' + current.choices[current.answer] + '。' + current.explanation;
+      item.append(title, selected, explanation);
+      reviewContent.append(item);
+    }
+    review.hidden = false;
+  }
+
+  function showProgress(answeredCount) {
+    progress.textContent = `本輪已完成 ${answeredCount}／${questions.length} 題，答對 ${correctCount} 題`;
+  }
+
+  function showQuestion() {
+    const current = questions[questionIndex];
+    form.hidden = false;
+    form.querySelector('button').disabled = false;
+    next.hidden = true;
+    lunchboxGuide.hidden = true;
+    review.hidden = true;
+    feedback.textContent = '';
+    feedback.className = '';
+    form.querySelector('button').classList.remove('shake');
+    question.textContent = current.prompt;
+    choices.replaceChildren(...current.choices.map((choice, index) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'answer';
+      input.value = index;
+      input.required = true;
+      label.append(input, choice);
+      return label;
+    }));
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (form.querySelector('button').disabled) return;
+    const selected = Number(new FormData(form).get('answer'));
+    const current = questions[questionIndex];
+    const isCorrect = selected === current.answer;
+    if (!isCorrect) {
+      if (!mistakes.has(questionIndex)) mistakes.set(questionIndex, new Set());
+      mistakes.get(questionIndex).add(selected);
+      feedback.className = 'incorrect';
+      feedback.textContent = '✕ 再試一次！提示：' + hints[questionIndex];
+      const submitButton = form.querySelector('button');
+      submitButton.classList.remove('shake');
+      void submitButton.offsetWidth;
+      submitButton.classList.add('shake');
+      form.reset();
+      choices.querySelector('input').focus();
+      return;
+    }
+    correctCount += 1;
+    showProgress(questionIndex + 1);
+    feedback.className = 'correct';
+    feedback.textContent = '✓ 答對了！' + current.explanation;
+    form.querySelectorAll('input, button').forEach((control) => { control.disabled = true; });
+    next.textContent = questionIndex < questions.length - 1 ? '下一題' : '看練習結果';
+    next.hidden = false;
+  });
+
+  next.addEventListener('click', () => {
+    if (questionIndex === questions.length) {
+      questionIndex = 0;
+      correctCount = 0;
+      mistakes.clear();
+      showProgress(0);
+    } else {
+      questionIndex += 1;
+    }
+    if (questionIndex < questions.length) {
+      showQuestion();
+      choices.querySelector('input').focus();
+      return;
+    }
+    form.hidden = true;
+    showReview();
+    feedback.className = '';
+    feedback.textContent = '這輪完成了！試著說出三道菜各用了什麼調味料。';
+    lunchboxGuide.hidden = false;
+    lunchboxGuideTitle.focus();
+    next.textContent = '再練一輪';
+  });
+
+  showQuestion();
+</script>
+</body>
+</html>
