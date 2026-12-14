@@ -18,6 +18,8 @@
   :focus-visible { outline: 3px solid #89591b; outline-offset: 3px; }
   #feedback:not(:empty) { padding: .75rem; background: #e8eee3; border-radius: .5rem; }
   #progress { margin: 1rem 0; font-weight: 700; }
+  #lunchbox-guide { margin-top: 1rem; padding: 1rem; border: 1px solid #d1d9cc; border-radius: .5rem; }
+  #lunchbox-guide h3 { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -35,6 +37,16 @@
       <button type="submit">確認答案</button>
     </form>
     <p id="feedback" role="status"></p>
+    <section id="lunchbox-guide" aria-labelledby="lunchbox-guide-title" hidden>
+      <h3 id="lunchbox-guide-title" tabindex="-1">一人份便當備料小抄</h3>
+      <ol>
+        <li><strong>白飯</strong>：先量半杯生米（電鍋量米杯），洗好後依電鍋刻度加水煮飯。</li>
+        <li><strong>香油青江菜</strong>：洗一小把青江菜。先燙菜梗，再放葉子。燙好瀝乾，拌幾滴香油和一小撮鹽。</li>
+        <li><strong>醬油煎豆腐</strong>：取半盒板豆腐，切片後用廚房紙巾吸乾。用少許油煎到兩面金黃，起鍋後點幾滴醬油。</li>
+        <li><strong>蔥花煎蛋</strong>：打一顆蛋，拌入一根切好的蔥和一小撮鹽，煎到蛋液凝固。</li>
+      </ol>
+      <p>睡前複習時，試著說出哪一樣要先煮，以及三道菜各用哪一種調味料。</p>
+    </section>
     <button id="next" type="button" hidden>下一題</button>
   </section>
 </main>
@@ -66,6 +78,8 @@
   const feedback = document.querySelector('#feedback');
   const next = document.querySelector('#next');
   const progress = document.querySelector('#progress');
+  const lunchboxGuide = document.querySelector('#lunchbox-guide');
+  const lunchboxGuideTitle = document.querySelector('#lunchbox-guide-title');
   let questionIndex = 0;
   let correctCount = 0;
 
@@ -78,6 +92,7 @@
     form.hidden = false;
     form.querySelector('button').disabled = false;
     next.hidden = true;
+    lunchboxGuide.hidden = true;
     feedback.textContent = '';
     question.textContent = current.prompt;
     choices.replaceChildren(...current.choices.map((choice, index) => {
@@ -122,6 +137,8 @@
     }
     form.hidden = true;
     feedback.textContent = '這輪完成了！試著說出三道菜各用了什麼調味料。';
+    lunchboxGuide.hidden = false;
+    lunchboxGuideTitle.focus();
     next.textContent = '再練一輪';
   });
 
